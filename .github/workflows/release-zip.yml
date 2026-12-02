@@ -1,0 +1,18 @@
+name: Release zip
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd custom_components/samsung_ac_drc && zip -r -X ../../samsung_ac_drc.zip .
+      - run: gh release create "$GITHUB_REF_NAME" samsung_ac_drc.zip --title "$GITHUB_REF_NAME" --notes "Upstream 0.1.7 plus close-after-control (connection closed after every command)."
+        env:
+          GH_TOKEN: ${{ github.token }}
